@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sidecar-app
+spec:
+  containers:
+    - name: app
+      image: nginx
+      volumeMounts:
+        - name: shared
+          mountPath: /data
+    - name: logger
+      image: busybox
+      command: ["sh","-c","tail -f /data"]
+volumes: 
+  - name: shared 
+    emptyDir: {}
+#add the shared volume 
+# -f to read files not dirs 

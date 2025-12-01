@@ -1,0 +1,28 @@
+---
+# Role: support-read
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: support-read
+  namespace: support
+rules:
+  - apiGroups: [""]   
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+---
+#  RoleBinding: bind user support-user to the role
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: support-read-binding
+  namespace: support
+subjects:
+  - kind: User
+    name: support-user
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: support-read
+  apiGroup: rbac.authorization.k8s.io

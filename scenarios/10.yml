@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: report-generator
+spec:
+  template:
+    metadata:
+      labels:
+        job: report-generator
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: report-generator
+          image: bash
+          command: ["bash", "-c", "echo \"Report generation done\""]
+

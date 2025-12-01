@@ -1,0 +1,13 @@
+# save file at /etc/kubernetes/manifests
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: monitor-agent
+  labels:
+    app: monitor-agent
+spec:
+  containers:
+    - name: monitor-agent
+      image: busybox
+      command: ["sh", "-c", "echo 'Monitoring agent running'; sleep 3600"]

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-svc
+  namespace: web-ns
+spec:
+  selector:
+    app: frontend-app 
+  ports:
+      port: 80
+      targetPort: 80
+#selector added -app to equal the key & value in pod yaml

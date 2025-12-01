@@ -1,0 +1,31 @@
+#create node taint frist with key and value 
+#kubectl taint nodes node-name node-role=logging:NoSchedule
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: logging-agent
+  labels:
+    app: logging-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: logging-agent
+  template:
+    metadata:
+      labels:
+        app: logging-agent
+    spec:
+      nodeSelector:
+        role: Logging
+      tolerations:
+      - key: "node-role"
+        operator: "Equal"
+        value: "logging"
+        effect: "NoSchedule"
+      
+      containers:
+      - name: simple-logger
+        image: nginx
+        command: ['sh', '-c', 'echo "Logging app is running." && sleep 3600']
+        

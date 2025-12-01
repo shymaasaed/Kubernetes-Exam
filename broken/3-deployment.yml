@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      nodeSelector:
+        disk: ssd
+      tolerations:
+        - key: "critical"
+          operator: "Equal"
+          effect: "NoSchedule"
+      containers:
+        - name: api
+          image: nginx
+          readinessProbe:
+            httpGet:
+              path: /check
+              port: 80
+#Equal instead of =  k8s support equal & exists only 
